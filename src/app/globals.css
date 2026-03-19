@@ -1,0 +1,158 @@
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap");
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ──────────────────────────────────────────────────── */
+:root {
+  --canvas: #04080e;
+  --glass-bg: rgba(4, 10, 22, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-border-bright: rgba(56, 189, 248, 0.25);
+  --ink: #ddeeff;
+  --ink-muted: #7a9ab8;
+  --ink-dim: #3a5570;
+  --sky: #38bdf8;
+  --sky-dim: rgba(56, 189, 248, 0.15);
+  --amber: #fbbf24;
+  --emerald: #34d399;
+  --rose: #fb7185;
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Outfit", sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Overflow is managed per-page: map pages use overflow:hidden, logs scrolls */
+}
+
+#__next { height: 100%; }
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.2); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(56,189,248,0.4); }
+
+/* ─── Leaflet Overrides ───────────────────────────────────────────────── */
+.leaflet-container {
+  background: #04080e !important;
+  font-family: "DM Mono", monospace !important;
+  cursor: crosshair !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid var(--glass-border) !important;
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(12px);
+  border-radius: 8px !important;
+}
+
+.leaflet-control-zoom a {
+  background: transparent !important;
+  color: var(--ink-muted) !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+  font-size: 16px !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  transition: color 0.15s, background 0.15s;
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(56,189,248,0.1) !important;
+  color: var(--sky) !important;
+}
+
+.leaflet-control-zoom-in { border-bottom: 1px solid var(--glass-border) !important; }
+.leaflet-control-zoom-out { border-bottom: none !important; }
+
+.leaflet-control-attribution {
+  background: rgba(4,8,14,0.5) !important;
+  color: var(--ink-dim) !important;
+  font-size: 9px !important;
+  font-family: "DM Mono", monospace !important;
+  padding: 2px 6px !important;
+  backdrop-filter: blur(4px);
+}
+.leaflet-control-attribution a { color: var(--ink-dim) !important; }
+
+/* Keep leaflet controls above our floating UI */
+.leaflet-top.leaflet-right { z-index: 800 !important; }
+.leaflet-bottom.leaflet-right { z-index: 800 !important; }
+
+/* ─── Glass Panels ────────────────────────────────────────────────────── */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ─── Utility ─────────────────────────────────────────────────────────── */
+@layer utilities {
+  .font-display { font-family: "Syne", sans-serif; }
+  .font-mono-ui { font-family: "DM Mono", monospace; }
+
+  .text-gradient-sky {
+    background: linear-gradient(90deg, #7dd3fc 0%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  @keyframes pulse-ring {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.4); }
+    50%       { box-shadow: 0 0 0 4px rgba(56,189,248,0); }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .animate-fade-up    { animation: fade-up 0.35s ease-out forwards; }
+  .animate-fade-in    { animation: fade-in 0.25s ease-out forwards; }
+  .animate-spin-slow  { animation: spin-slow 2s linear infinite; }
+
+  .skeleton-shimmer {
+    background: linear-gradient(90deg,
+      rgba(255,255,255,0.03) 0%,
+      rgba(255,255,255,0.08) 40%,
+      rgba(255,255,255,0.03) 80%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+}
+
+  @keyframes progress-slide {
+    0%   { transform: translateX(-150%); }
+    100% { transform: translateX(450%); }
+  }
